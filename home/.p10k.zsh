@@ -56,7 +56,7 @@
     pyenv                   # python environment (https://github.com/pyenv/pyenv)
     goenv                   # go environment (https://github.com/syndbg/goenv)
     nodenv                  # node.js version from nodenv (https://github.com/nodenv/nodenv)
-    nvm                     # node.js version from nvm (https://github.com/nvm-sh/nvm)
+    # nvm                   # node.js version from nvm (https://github.com/nvm-sh/nvm)
     nodeenv                 # node.js environment (https://github.com/ekalinin/nodeenv)
     # node_version          # node.js version
     # go_version            # go version (https://golang.org)
@@ -104,7 +104,8 @@
     # swap                  # used swap
     todo                    # todo items (https://github.com/todotxt/todo.txt-cli)
     timewarrior             # timewarrior tracking status (https://timewarrior.net/)
-    taskwarrior             # taskwarrior task count (https://taskwarrior.org/)
+    task_count              # taskwarrior 3 task count (custom, see prompt_task_count)
+    cute                    # time-of-day icon + cat face for last exit status (custom, see prompt_cute)
     per_directory_history   # Oh My Zsh per-directory-history local/global indicator
     # cpu_arch              # CPU architecture
     time                    # current time
@@ -932,6 +933,59 @@
 
   # Custom icon.
   # typeset -g POWERLEVEL9K_TASKWARRIOR_VISUAL_IDENTIFIER_EXPANSION='⭐'
+
+  #####[ task_count: taskwarrior 3 task count (custom, replaces the taskwarrior segment) ]#####
+  # The built-in taskwarrior segment only refreshes when ~/.task/{pending,completed}.data
+  # change. Taskwarrior 3 stores tasks in taskchampion.sqlite3 instead, so the built-in
+  # count goes stale. This segment recounts when the database (or its WAL) changes, and at
+  # least once a minute so tasks that become overdue show up. Same look as the built-in:
+  # "!overdue/pending", or just "pending" when nothing is overdue; hidden when 0 pending.
+  typeset -g POWERLEVEL9K_TASK_COUNT_FOREGROUND=$POWERLEVEL9K_TASKWARRIOR_FOREGROUND
+  typeset -g POWERLEVEL9K_TASK_COUNT_BACKGROUND=$POWERLEVEL9K_TASKWARRIOR_BACKGROUND
+
+  typeset -g _task_count_sig= _task_count_text=
+  typeset -gi _task_count_at=0
+  function prompt_task_count() {
+    (( $+commands[task] )) || return
+    zmodload -F zsh/stat b:zstat 2>/dev/null
+    zmodload zsh/datetime 2>/dev/null
+    local db=${TASKDATA:-$HOME/.task}/taskchampion.sqlite3
+    local -a files=($db{,-wal}(N)) stat
+    (( $#files )) || return
+    zstat -A stat +mtime -- $files 2>/dev/null || return
+    local sig=${(j: :)stat}
+    if [[ $sig != $_task_count_sig ]] || (( EPOCHSECONDS - _task_count_at >= 60 )); then
+      local -i pending=$(task rc.verbose=nothing rc.hooks=0 +PENDING count 2>/dev/null)
+      local -i overdue=$(task rc.verbose=nothing rc.hooks=0 +OVERDUE count 2>/dev/null)
+      _task_count_text=
+      if (( pending )); then
+        _task_count_text=$pending
+        (( overdue )) && _task_count_text="!$overdue/$pending"
+      fi
+      _task_count_sig=$sig
+      _task_count_at=$EPOCHSECONDS
+    fi
+    [[ -n $_task_count_text ]] && p10k segment -r -i TASKWARRIOR_ICON -t $_task_count_text
+  }
+
+  ##########[ cute: time-of-day icon + cat face that reacts to the last command ]###########
+  # Catppuccin Mocha pink background with base text (matches Ghostty and the k9s skin).
+  #   icon: coffee 06-12, sun 12-19, moon 19-06 (Nerd Font glyphs)
+  #   face: happy cat when the last command succeeded, sad cat when it failed
+  typeset -g POWERLEVEL9K_CUTE_BACKGROUND='#f5c2e7'
+  typeset -g POWERLEVEL9K_CUTE_FOREGROUND='#1e1e2e'
+
+  function prompt_cute() {
+    local -i hour=${${(%):-%D{%H}}#0}
+    local icon
+    if   (( hour >= 6  && hour < 12 )); then icon=$'\U000F0176'  # nf-md-coffee
+    elif (( hour >= 12 && hour < 19 )); then icon=$'\U000F0599'  # nf-md-weather_sunny
+    else                                     icon=$'\U000F0594'  # nf-md-weather_night
+    fi
+    local face='(=^･ω･^=)'
+    (( _p9k__status )) && face='(=;ω;=)'
+    p10k segment -i $icon -t $face
+  }
 
   ######[ per_directory_history: Oh My Zsh per-directory-history local/global indicator ]#######
   # Color when using local/global history.

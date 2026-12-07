@@ -145,6 +145,20 @@ alias tm='task modify'
 # K8s aliases
 alias k=kubectl
 
-# Choreo utility scripts
-export PATH="/Users/guerra/bin:$PATH"
+# Homebrew binaries first on PATH
 export PATH="/opt/homebrew/bin:$PATH"
+
+
+# =============================================================================
+# WORK (Choreo Labs): everything below this line is work-only.
+#
+# Safe on a personal machine: each entry checks that its folder exists before
+# using it, so nothing here has any effect when the work repos are not cloned.
+# Keep new work-specific settings in this section, not mixed into the above.
+# =============================================================================
+
+# Choreo SRE utility scripts, from the team's cloud-sre-common repo.
+# Appended (not prepended) so they can never shadow personal or system tools.
+choreo_utils="$HOME/dev/choreo/cloud-sre-common/tooling/Choreo-Utility-Scripts"
+[[ -d "$choreo_utils" ]] && path+=("$choreo_utils")
+unset choreo_utils

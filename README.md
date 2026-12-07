@@ -31,6 +31,19 @@ No git submodules, no remotes buried inside — it's fully self-contained.
   `k9s.log`, `screen-dumps/` and `benchmarks/` stay local. Only `config.yaml` and the skin
   are linked, file by file.
 
+### Work-specific settings
+
+Work (Choreo Labs) settings are kept apart from personal ones, so the repo works the
+same on a personal machine:
+
+- **zsh:** a `WORK (Choreo Labs)` section at the end of `home/.zshrc`. It adds the
+  team's utility scripts to the end of `PATH`, only if their folder exists.
+  Put any new work-only setting in that section.
+- **powerlevel10k:** the cloud segments (`kubecontext`, `aws`, `aws_creds`, `azure`,
+  `gcloud`) are generic and stay in `home/.p10k.zsh`. They only appear when you type the
+  matching CLI. No account IDs or context names are stored (`POWERLEVEL9K_AWS_CREDS_ACCOUNT_NAMES`
+  is empty on purpose: add friendly names locally, never commit them).
+
 ## Setup on a fresh machine
 
 ```bash

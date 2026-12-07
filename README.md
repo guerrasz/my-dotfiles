@@ -17,6 +17,7 @@ No git submodules, no remotes buried inside — it's fully self-contained.
 | **fastfetch** | `config/fastfetch/` | `~/.config/fastfetch` |
 | **ghostty** | `config/ghostty/` | `~/.config/ghostty` |
 | **zed** | `config/zed/` | `~/.config/zed/{keymap,settings}.json` |
+| **k9s** | `config/k9s/config.yaml`, `config/k9s/skins/catppuccin-mocha.yaml` | `~/Library/Application Support/k9s/…` (macOS), `~/.config/k9s/…` (Linux) |
 
 ### Notably NOT tracked (on purpose)
 
@@ -26,6 +27,9 @@ No git submodules, no remotes buried inside — it's fully self-contained.
   configure it, htop writes `~/.config/htop/htoprc` — add it here and link it then.
 - **iTerm2** — intentionally dropped (Ghostty is the primary terminal).
 - **Taskwarrior data** (`~/.task/`) — your actual tasks; personal data, never committed.
+- **k9s state** — `clusters/` (per-context settings, named after your kube contexts),
+  `k9s.log`, `screen-dumps/` and `benchmarks/` stay local. Only `config.yaml` and the skin
+  are linked, file by file.
 
 ## Setup on a fresh machine
 
@@ -45,7 +49,7 @@ Install these first (macOS / Homebrew):
 ```bash
 # terminal + prompt
 brew install --cask ghostty
-brew install powerlevel10k fastfetch neovim task htop
+brew install powerlevel10k fastfetch neovim task htop k9s
 
 # Nerd Font used by ghostty/zed/p10k
 brew install --cask font-jetbrains-mono-nerd-font
@@ -90,5 +94,6 @@ dotfiles/
 │   └── .claude/themes/lucas.json   # Claude Code pastel theme (Catppuccin Mocha)
 └── config/             # files that live in ~/.config
     ├── nvim/  fastfetch/  ghostty/
+    ├── k9s/            # config.yaml + skins/catppuccin-mocha.yaml
     └── zed/            # keymap.json + sanitized settings.json template
 ```

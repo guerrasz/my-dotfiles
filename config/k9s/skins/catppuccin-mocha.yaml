@@ -1,0 +1,155 @@
+# k9s skin: Catppuccin Mocha
+# Palette: https://catppuccin.com/palette (Mocha flavour)
+#
+# Backgrounds use "default" so k9s inherits the terminal background
+# (Ghostty is already on Catppuccin Mocha), keeping opacity/blur intact.
+
+# --- Catppuccin Mocha palette -------------------------------------------
+rosewater: &rosewater "#f5e0dc"
+flamingo:  &flamingo  "#f2cdcd"
+pink:      &pink      "#f5c2e7"
+mauve:     &mauve     "#cba6f7"
+red:       &red       "#f38ba8"
+maroon:    &maroon    "#eba0ac"
+peach:     &peach     "#fab387"
+yellow:    &yellow    "#f9e2af"
+green:     &green     "#a6e3a1"
+teal:      &teal      "#94e2d5"
+sky:       &sky       "#89dceb"
+sapphire:  &sapphire  "#74c7ec"
+blue:      &blue      "#89b4fa"
+lavender:  &lavender  "#b4befe"
+text:      &text      "#cdd6f4"
+subtext1:  &subtext1  "#bac2de"
+subtext0:  &subtext0  "#a6adc8"
+overlay2:  &overlay2  "#9399b2"
+overlay1:  &overlay1  "#7f849c"
+overlay0:  &overlay0  "#6c7086"
+surface2:  &surface2  "#585b70"
+surface1:  &surface1  "#45475a"
+surface0:  &surface0  "#313244"
+base:      &base      "#1e1e2e"
+mantle:    &mantle    "#181825"
+crust:     &crust     "#11111b"
+background: &background default
+
+# --- Skin ----------------------------------------------------------------
+k9s:
+  body:
+    fgColor: *text
+    bgColor: *background
+    logoColor: *mauve
+    logoColorMsg: *subtext0
+    logoColorInfo: *lavender
+    logoColorWarn: *yellow
+    logoColorError: *red
+
+  prompt:
+    fgColor: *text
+    bgColor: *mantle
+    suggestColor: *overlay0
+    border:
+      default: *blue
+      command: *mauve
+
+  # Header block (Context / Cluster / User / K9s Rev / CPU / MEM)
+  info:
+    fgColor: *peach
+    sectionColor: *text
+
+  dialog:
+    fgColor: *text
+    bgColor: *background
+    buttonFgColor: *base
+    buttonBgColor: *overlay0
+    buttonFocusFgColor: *base
+    buttonFocusBgColor: *pink
+    labelFgColor: *rosewater
+    fieldFgColor: *text
+
+  frame:
+    border:
+      fgColor: *surface1
+      focusColor: *lavender
+    menu:
+      fgColor: *text
+      keyColor: *blue
+      numKeyColor: *maroon
+    crumbs:
+      fgColor: *base
+      bgColor: *blue
+      activeColor: *mauve
+    # Row colours by resource state. newColor is the colour of normal rows.
+    status:
+      newColor: *text
+      modifyColor: *lavender
+      addColor: *green
+      pendingColor: *peach
+      errorColor: *red
+      highlightColor: *yellow
+      killColor: *mauve
+      completedColor: *overlay0
+    title:
+      fgColor: *text
+      bgColor: *background
+      highlightColor: *peach
+      counterColor: *yellow
+      filterColor: *teal
+
+  views:
+    charts:
+      bgColor: *background
+      chartBgColor: *background
+      dialBgColor: *background
+      defaultDialColors:
+        - *green
+        - *red
+      defaultChartColors:
+        - *surface2
+        - *red
+      resourceColors:
+        cpu:
+          - *mauve
+          - *blue
+        mem:
+          - *yellow
+          - *peach
+
+    table:
+      fgColor: *text
+      bgColor: *background
+      cursorFgColor: *text
+      cursorBgColor: *surface1
+      markColor: *rosewater
+      header:
+        fgColor: *yellow
+        bgColor: *background
+        sorterColor: *sky
+
+    xray:
+      fgColor: *text
+      bgColor: *background
+      cursorColor: *surface1
+      cursorTextColor: *text
+      graphicColor: *teal
+
+    yaml:
+      keyColor: *blue
+      colonColor: *overlay2
+      valueColor: *text
+
+    logs:
+      fgColor: *text
+      bgColor: *background
+      indicator:
+        fgColor: *lavender
+        bgColor: *background
+        toggleOnColor: *green
+        toggleOffColor: *overlay0
+
+  help:
+    fgColor: *text
+    bgColor: *background
+    sectionColor: *green
+    keyColor: *blue
+    numKeyColor: *maroon

@@ -45,6 +45,19 @@ link "$DOTFILES/config/nvim"      "$HOME/.config/nvim"
 link "$DOTFILES/config/fastfetch" "$HOME/.config/fastfetch"
 link "$DOTFILES/config/ghostty"   "$HOME/.config/ghostty"
 
+info "Linking k9s (per-file: clusters/, logs and screen dumps stay local)"
+# k9s honours $K9S_CONFIG_DIR, else uses the OS config dir:
+# ~/Library/Application Support/k9s on macOS, $XDG_CONFIG_HOME/k9s elsewhere.
+if [[ -n "${K9S_CONFIG_DIR:-}" ]]; then
+  K9S_DIR="$K9S_CONFIG_DIR"
+elif [[ "$(uname -s)" == "Darwin" ]]; then
+  K9S_DIR="$HOME/Library/Application Support/k9s"
+else
+  K9S_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/k9s"
+fi
+link "$DOTFILES/config/k9s/config.yaml"                 "$K9S_DIR/config.yaml"
+link "$DOTFILES/config/k9s/skins/catppuccin-mocha.yaml" "$K9S_DIR/skins/catppuccin-mocha.yaml"
+
 info "Linking Zed (per-file: keeps your local prompts/themes/settings intact)"
 mkdir -p "$HOME/.config/zed"
 link "$DOTFILES/config/zed/keymap.json" "$HOME/.config/zed/keymap.json"
